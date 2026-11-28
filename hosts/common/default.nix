@@ -7,24 +7,19 @@
 
 {
   imports = [
-    ../../modules/nixos/desktop
+    ../../modules/nixos/desktop.nix
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/nvidia.nix
     ../../modules/nixos/printing.nix
     ../../modules/nixos/rgb.nix
   ];
 
-  specialisation = {
-    cosmic.configuration.beefsack.desktop = lib.mkForce "cosmic";
-    gnome.configuration.beefsack.desktop = lib.mkForce "gnome";
-  };
-
   boot.loader.systemd-boot.enable = lib.mkForce false;
 
   boot.lanzaboote = {
     enable = true;
     pkiBundle = "/var/lib/sbctl";
-    configurationLimit = 4;
+    configurationLimit = 8;
     autoGenerateKeys.enable = true;
   };
 

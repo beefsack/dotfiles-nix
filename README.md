@@ -6,7 +6,7 @@ My NixOS configuration, including home-manager, for multiple hosts.
 
 - Flake-based
 - Secure Boot via [lanzaboote](https://github.com/nix-community/lanzaboote)
-- KDE Plasma 6 desktop (default) with COSMIC and GNOME boot specialisations
+- KDE Plasma 6 (default) plus COSMIC, GNOME, Hyprland, Sway, and i3 selectable in SDDM
 - Automatic weekly garbage collection
 
 ## Usage
