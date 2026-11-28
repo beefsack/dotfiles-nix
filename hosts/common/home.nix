@@ -2,14 +2,12 @@
 
 {
   imports = [
-    ../../modules/home/packages.nix
+    ../../modules/home/ai.nix
+    ../../modules/home/desktop
     ../../modules/home/git.nix
+    ../../modules/home/packages.nix
     ../../modules/home/terminal.nix
     ../../modules/home/vscode.nix
-    ../../modules/home/ai.nix
-    ../../modules/home/displayManager/cosmic.nix
-    ../../modules/home/displayManager/gnome.nix
-    ../../modules/home/displayManager/plasma6.nix
   ];
 
   home.username = "beefsack";
@@ -17,16 +15,12 @@
 
   home.sessionVariables = {
     EDITOR = "nvim";
-    NIXOS_OZONE_WL = 1;
-    RUST_MIN_STACK = 134217728;
+    RUST_MIN_STACK = "134217728";
     CARGO_BUILD_BUILD_DIR = "${config.xdg.cacheHome}/cargo/build";
-    OPENCODE_ENABLE_EXA = 1;
+    OPENCODE_ENABLE_EXA = "1";
   };
 
-  home.file.".config/wallpaper/nixos.png" = {
-    source = ../../home/.config/wallpaper/nixos.png;
-    recursive = true;
-  };
+  xdg.configFile."wallpaper/nixos.png".source = ../../home/.config/wallpaper/nixos.png;
 
   home.stateVersion = osConfig.system.stateVersion;
 

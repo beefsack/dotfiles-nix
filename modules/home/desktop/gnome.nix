@@ -1,15 +1,19 @@
-{ pkgs, lib, osConfig, config, ... }:
+{
+  pkgs,
+  lib,
+  osConfig,
+  config,
+  ...
+}:
 
-let
-  cfg = osConfig.beefsack.displayManager.gnome;
-in {
-  config = lib.mkIf cfg.enable {
+{
+  config = lib.mkIf (osConfig.beefsack.desktop == "gnome") {
     home.packages = [
       pkgs.gnomeExtensions.forge
     ];
 
-    home.file.".config/forge/stylesheet/forge/stylesheet.css".source =
-      ./forge/stylesheet.css;
+    xdg.configFile."forge/stylesheet/forge/stylesheet.css".source =
+      ../../../home/.config/forge/stylesheet/forge/stylesheet.css;
 
     dconf.settings = {
       "org/gnome/shell" = {
@@ -45,13 +49,18 @@ in {
       };
 
       "org/gnome/mutter" = {
-        experimental-features = [ "scale-monitor-framebuffer" "xwayland-native-scaling" ];
+        experimental-features = [
+          "scale-monitor-framebuffer"
+          "xwayland-native-scaling"
+        ];
       };
 
       "org/gnome/settings-daemon/plugins/media-keys" = {
         home = [ "<Super>f" ];
         www = [ "<Super>b" ];
-        custom-keybindings = [ "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/" ];
+        custom-keybindings = [
+          "/org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0/"
+        ];
       };
 
       "org/gnome/settings-daemon/plugins/media-keys/custom-keybindings/custom0" = {
@@ -61,12 +70,12 @@ in {
       };
 
       "org/gnome/desktop/background" = {
-        picture-uri = "file://${config.home.homeDirectory}/.config/wallpaper/nixos.png";
-        picture-uri-dark = "file://${config.home.homeDirectory}/.config/wallpaper/nixos.png";
+        picture-uri = "file://${config.xdg.configHome}/wallpaper/nixos.png";
+        picture-uri-dark = "file://${config.xdg.configHome}/wallpaper/nixos.png";
       };
 
       "org/gnome/desktop/screensaver" = {
-        picture-uri = "file://${config.home.homeDirectory}/.config/wallpaper/nixos.png";
+        picture-uri = "file://${config.xdg.configHome}/wallpaper/nixos.png";
       };
 
       "org/gnome/shell/extensions/forge" = {
@@ -107,7 +116,7 @@ in {
         con-tabbed-layout-toggle = [ "<Shift><Super>t" ];
         con-tabbed-showtab-decoration-toggle = [ "<Control><Alt>y" ];
         focus-border-toggle = [ "<Super>x" ];
-        prefs-tiling-toggle = [];
+        prefs-tiling-toggle = [ ];
         window-focus-down = [ "<Super>Down" ];
         window-focus-left = [ "<Super>Left" ];
         window-focus-right = [ "<Super>Right" ];

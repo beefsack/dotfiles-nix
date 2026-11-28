@@ -1,16 +1,19 @@
-{ pkgs, config, lib, osConfig, ... }:
+{
+  config,
+  lib,
+  osConfig,
+  ...
+}:
 
-let
-  cfg = osConfig.beefsack.displayManager.plasma6;
-in {
-  config = lib.mkIf cfg.enable {
+{
+  config = lib.mkIf (osConfig.beefsack.desktop == "plasma6") {
     programs.plasma = {
       enable = true;
 
       workspace = {
         colorScheme = "Dracula";
         theme = "Dracula";
-        wallpaper = "${config.home.homeDirectory}/.config/wallpaper/nixos.png";
+        wallpaper = "${config.xdg.configHome}/wallpaper/nixos.png";
       };
 
       kwin.effects.shakeCursor.enable = false;

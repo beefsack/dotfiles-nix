@@ -3,10 +3,12 @@
 let
   # Sends a USB control transfer to the X12 Detachable folio keyboard firmware
   # to swap Fn and Ctrl. The firmware stores the setting but resets on disconnect,
-  # so a udev rule re-applies it on each connect.
+  # so a udev rule triggers a oneshot service on each connect.
   # Source: https://github.com/manueljaeckle/thinkpad_x12_fn_switcher
   x12FnSwitcher = pkgs.stdenv.mkDerivation {
-    name = "x12-fn-switcher";
+    pname = "x12-fn-switcher";
+    version = "0.1.0";
+    dontUnpack = true;
     src = pkgs.writeText "x12_fn_switcher.c" ''
       #include <stdio.h>
       #include <stdlib.h>
@@ -65,13 +67,25 @@ let
     '';
     nativeBuildInputs = [ pkgs.pkg-config ];
     buildInputs = [ pkgs.libusb1 ];
-    unpackPhase = "cp $src x12_fn_switcher.c";
-    buildPhase = "gcc x12_fn_switcher.c -o x12_fn_switcher $(pkg-config --cflags --libs libusb-1.0)";
-    installPhase = "mkdir -p $out/bin && cp x12_fn_switcher $out/bin/";
+    buildPhase = ''
+      $CC "$src" -o x12_fn_switcher $(pkg-config --cflags --libs libusb-1.0)
+    '';
+    installPhase = ''
+      mkdir -p "$out/bin"
+      cp x12_fn_switcher "$out/bin/"
+    '';
   };
 in
 {
+  systemd.services.thinkpad-x12-fn-swap = {
+    description = "Swap Fn and Ctrl on ThinkPad X12 Detachable folio keyboard";
+    serviceConfig = {
+      Type = "oneshot";
+      ExecStart = "${x12FnSwitcher}/bin/x12_fn_switcher";
+    };
+  };
+
   services.udev.extraRules = ''
-    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="60fe", RUN+="${x12FnSwitcher}/bin/x12_fn_switcher"
+    ACTION=="add", SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTRS{idVendor}=="17ef", ATTRS{idProduct}=="60fe", TAG+="systemd", ENV{SYSTEMD_WANTS}+="thinkpad-x12-fn-swap.service"
   '';
 }

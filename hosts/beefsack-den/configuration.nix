@@ -6,8 +6,7 @@
     ../common
   ];
 
-  networking.hostName = "beefsack-den";
-
+  beefsack.gaming.enable = true;
   beefsack.nvidia.enable = true;
   beefsack.rgb.turnOffOnBoot = true;
 
@@ -41,25 +40,37 @@
     "/mnt/windows-hdd/SteamLibrary/steamapps/compatdata" = {
       device = "/home/beefsack/.local/share/steam-native/hdd/compatdata";
       fsType = "none";
-      options = [ "bind" "nofail" ];
+      options = [
+        "bind"
+        "nofail"
+      ];
     };
 
     "/mnt/windows-hdd/SteamLibrary/steamapps/shadercache" = {
       device = "/home/beefsack/.local/share/steam-native/hdd/shadercache";
       fsType = "none";
-      options = [ "bind" "nofail" ];
+      options = [
+        "bind"
+        "nofail"
+      ];
     };
 
     "/mnt/windows-ssd/SteamLibrary/steamapps/compatdata" = {
       device = "/home/beefsack/.local/share/steam-native/ssd/compatdata";
       fsType = "none";
-      options = [ "bind" "nofail" ];
+      options = [
+        "bind"
+        "nofail"
+      ];
     };
 
     "/mnt/windows-ssd/SteamLibrary/steamapps/shadercache" = {
       device = "/home/beefsack/.local/share/steam-native/ssd/shadercache";
       fsType = "none";
-      options = [ "bind" "nofail" ];
+      options = [
+        "bind"
+        "nofail"
+      ];
     };
   };
   services.btrfs.autoScrub.enable = true;

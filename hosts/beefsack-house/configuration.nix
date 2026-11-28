@@ -6,8 +6,7 @@
     ../common
   ];
 
-  networking.hostName = "beefsack-house";
-
+  beefsack.gaming.enable = true;
   beefsack.nvidia.enable = true;
   beefsack.rgb.turnOffOnBoot = true;
 
@@ -27,13 +26,19 @@
     "/mnt/windows-ssd/Program Files (x86)/Steam/steamapps/compatdata" = {
       device = "/home/beefsack/.local/share/steam-native/ssd/compatdata";
       fsType = "none";
-      options = [ "bind" "nofail" ];
+      options = [
+        "bind"
+        "nofail"
+      ];
     };
 
     "/mnt/windows-ssd/Program Files (x86)/Steam/steamapps/shadercache" = {
       device = "/home/beefsack/.local/share/steam-native/ssd/shadercache";
       fsType = "none";
-      options = [ "bind" "nofail" ];
+      options = [
+        "bind"
+        "nofail"
+      ];
     };
   };
 

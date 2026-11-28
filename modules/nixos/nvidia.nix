@@ -1,7 +1,9 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
+
 let
   cfg = config.beefsack.nvidia;
-in {
+in
+{
   options.beefsack.nvidia.enable = lib.mkEnableOption "NVIDIA GPU support";
 
   config = lib.mkIf cfg.enable {
@@ -11,8 +13,6 @@ in {
 
     hardware.nvidia = {
       modesetting.enable = true;
-      powerManagement.enable = false;
-      powerManagement.finegrained = false;
       open = true;
       nvidiaSettings = true;
     };
@@ -20,10 +20,9 @@ in {
     boot.kernelParams = [ "nvidia_drm.fbdev=1" ];
 
     nix.settings = {
-      extra-substituters = [ "https://cache.nixos-cuda.org" "https://nix-community.cachix.org" ];
+      extra-substituters = [ "https://cache.nixos-cuda.org" ];
       extra-trusted-public-keys = [
         "cache.nixos-cuda.org:74DUi4Ye579gUqzH4ziL9IyiJBlDpMRn9MBN8oNan9M="
-        "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       ];
     };
   };

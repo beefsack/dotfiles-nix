@@ -1,54 +1,76 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   agentsMd = ../../home/.agents/AGENTS.md;
-in {
-  # Rules deployed to each agent's expected location
+  jsonFormat = pkgs.formats.json { };
+  yamlFormat = pkgs.formats.yaml { };
+
+  ompConfig = yamlFormat.generate "omp-config.yml" {
+    startup.quiet = true;
+    skills.customDirectories = [ "${config.home.homeDirectory}/.agents/skills" ];
+    theme.dark = "dark-dracula";
+    symbolPreset = "unicode";
+    composer.shape = "rail";
+    statusLine.compactThinkingLevel = false;
+    spelling.autocomplete = "off";
+    setupVersion = 3;
+    modelRoles.default = "claude-bridge/claude-opus-5-5:high";
+    completion.notify = "off";
+    dev.autoqaConsent = "denied";
+    task.maxConcurrency = 3;
+    compaction = {
+      experimentalContextManagement = true;
+      thresholdTokens = 200000;
+    };
+  };
+in
+{
   home.file."AGENTS.md".source = agentsMd;
-  home.file.".gemini/GEMINI.md".source = agentsMd;
-  home.file.".gemini/config/skills.json".text = builtins.toJSON {
+  home.file.".gemini/config/skills.json".source = jsonFormat.generate "skills.json" {
     entries = [
       { path = "${config.home.homeDirectory}/.agents/skills"; }
     ];
   };
-  home.file.".codex/AGENTS.md".source = agentsMd;
-  home.file.".claude/rules/AGENTS.md".source = agentsMd;
-  home.file.".config/crush/crush.json".source = ../../home/.config/crush/crush.json;
+  home.file.".omp/agent/agents" = {
+    source = ../../home/.omp/agent/agents;
+    recursive = true;
+  };
+
+  # omp expects a writable config.yml rather than a read-only store symlink
+  home.activation.ompConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run mkdir -p "$HOME/.omp/agent"
+    run install -m 600 ${ompConfig} "$HOME/.omp/agent/config.yml"
+  '';
 
   home.packages = with pkgs; [
-    claude-code
-    codex
-    crush
     herdr
     lmstudio
+    omp
   ];
 
-  programs.antigravity-cli.enable = true;
-
-  home.file.".omp/agent/agents/pb-lead.md".source = ../../home/.omp/agent/agents/pb-lead.md;
-  home.file.".omp/agent/agents/pb-worker-complex.md".source = ../../home/.omp/agent/agents/pb-worker-complex.md;
-  home.file.".omp/agent/agents/pb-worker-simple.md".source = ../../home/.omp/agent/agents/pb-worker-simple.md;
-
-  programs.omp = {
+  programs.antigravity-cli = {
     enable = true;
-    settings = {
-      startup.quiet = true;
-      skills.customDirectories = [ "${config.home.homeDirectory}/.agents/skills" ];
-      theme.dark = "dark-dracula";
-      symbolPreset = "unicode";
-      composer.shape = "rail";
-      statusLine.compactThinkingLevel = false;
-      spelling.autocomplete = "off";
-      setupVersion = 3;
-      modelRoles.default = "claude-bridge/claude-opus-5-5:high";
-      completion.notify = "off";
-      dev.autoqaConsent = "denied";
-      task.maxConcurrency = 3;
-      compaction = {
-        experimentalContextManagement = true;
-        thresholdTokens = 200000;
-      };
-    };
+    context.GEMINI = agentsMd;
+  };
+
+  programs.claude-code = {
+    enable = true;
+    rules."AGENTS.md" = agentsMd;
+  };
+
+  programs.codex = {
+    enable = true;
+    context = agentsMd;
+  };
+
+  programs.crush = {
+    enable = true;
+    settings.options.context_paths = [ "~/AGENTS.md" ];
   };
 
   programs.opencode = {
@@ -78,11 +100,20 @@ in {
           };
           capabilities = {
             tools = true;
-            input = [ "text" "image" ];
+            input = [
+              "text"
+              "image"
+            ];
             output = [ "text" ];
             reasoning = {
               supported = true;
-              effort = [ "low" "medium" "high" "xhigh" "max" ];
+              effort = [
+                "low"
+                "medium"
+                "high"
+                "xhigh"
+                "max"
+              ];
             };
           };
           settings.reasoningEffort = "max";
@@ -101,7 +132,11 @@ in {
           model = "claude-code/claude-opus-5-5#high";
           mode = "primary";
           permissions = [
-            { action = "subagent"; resource = "*"; effect = "allow"; }
+            {
+              action = "subagent";
+              resource = "*";
+              effect = "allow";
+            }
           ];
           system = "Load the processed-beef skill. Use the lead agent for the lead role. Use the worker agent for the worker role.";
         };
@@ -109,19 +144,47 @@ in {
           model = "openai/gpt-6.2-sol#medium";
           mode = "subagent";
           permissions = [
-            { action = "subagent"; resource = "*"; effect = "deny"; }
-            { action = "subagent"; resource = "worker"; effect = "allow"; }
-            { action = "subagent"; resource = "explore"; effect = "allow"; }
-            { action = "subagent"; resource = "scout"; effect = "allow"; }
+            {
+              action = "subagent";
+              resource = "*";
+              effect = "deny";
+            }
+            {
+              action = "subagent";
+              resource = "worker";
+              effect = "allow";
+            }
+            {
+              action = "subagent";
+              resource = "explore";
+              effect = "allow";
+            }
+            {
+              action = "subagent";
+              resource = "scout";
+              effect = "allow";
+            }
           ];
         };
         worker = {
           model = "opencode-go/muse-spark-1.3-contributor#high";
           mode = "subagent";
           permissions = [
-            { action = "subagent"; resource = "*"; effect = "deny"; }
-            { action = "subagent"; resource = "explore"; effect = "allow"; }
-            { action = "subagent"; resource = "scout"; effect = "allow"; }
+            {
+              action = "subagent";
+              resource = "*";
+              effect = "deny";
+            }
+            {
+              action = "subagent";
+              resource = "explore";
+              effect = "allow";
+            }
+            {
+              action = "subagent";
+              resource = "scout";
+              effect = "allow";
+            }
           ];
         };
         explore.model = "opencode-go/muse-spark-1.3-contributor#high";

@@ -1,13 +1,14 @@
-{ ... }:
+{ inputs, ... }:
 
 {
   imports = [
     ./hardware-configuration.nix
     ../common
+    inputs.nixos-hardware.nixosModules.lenovo-thinkpad
     ../../modules/nixos/thinkpad-x12-fn-swap.nix
   ];
 
-  networking.hostName = "beefsack-laptop";
+  beefsack.gaming.enable = true;
 
   services.power-profiles-daemon.enable = true;
 

@@ -1,10 +1,17 @@
-{ config, lib, osConfig, cosmicLib, pkgs, ... }:
+{
+  config,
+  lib,
+  osConfig,
+  cosmicLib,
+  pkgs,
+  ...
+}:
 
 let
-  cfg = osConfig.beefsack.displayManager.cosmic;
   mkRON = cosmicLib.cosmic.mkRON;
-in {
-  config = lib.mkIf cfg.enable {
+in
+{
+  config = lib.mkIf (osConfig.beefsack.desktop == "cosmic") {
     gtk = {
       enable = true;
       colorScheme = "dark";
@@ -45,18 +52,20 @@ in {
         autotile = true;
         autotile_behavior = mkRON "enum" "PerWorkspace";
       };
-      wallpapers = [{
-        output = "all";
-        source = mkRON "enum" {
-          value = [ "${config.home.homeDirectory}/.config/wallpaper/nixos.png" ];
-          variant = "Path";
-        };
-        filter_by_theme = false;
-        filter_method = mkRON "enum" "Lanczos";
-        rotation_frequency = 0;
-        sampling_method = mkRON "enum" "Alphanumeric";
-        scaling_mode = mkRON "enum" "Zoom";
-      }];
+      wallpapers = [
+        {
+          output = "all";
+          source = mkRON "enum" {
+            value = [ "${config.xdg.configHome}/wallpaper/nixos.png" ];
+            variant = "Path";
+          };
+          filter_by_theme = false;
+          filter_method = mkRON "enum" "Lanczos";
+          rotation_frequency = 0;
+          sampling_method = mkRON "enum" "Alphanumeric";
+          scaling_mode = mkRON "enum" "Zoom";
+        }
+      ];
       idle = {
         screen_off_time = null;
         suspend_on_ac_time = null;
@@ -83,22 +92,24 @@ in {
           plugins_center = mkRON "optional" [
             "com.system76.CosmicAppletTime"
           ];
-          plugins_wings = mkRON "optional" (mkRON "tuple" [
-            [
-              "com.system76.CosmicAppletWorkspaces"
+          plugins_wings = mkRON "optional" (
+            mkRON "tuple" [
+              [
+                "com.system76.CosmicAppletWorkspaces"
+              ]
+              [
+                "com.system76.CosmicAppletInputSources"
+                "com.system76.CosmicAppletStatusArea"
+                "com.system76.CosmicAppletTiling"
+                "com.system76.CosmicAppletAudio"
+                "com.system76.CosmicAppletNetwork"
+                "com.system76.CosmicAppletBattery"
+                "com.system76.CosmicAppletNotifications"
+                "com.system76.CosmicAppletBluetooth"
+                "com.system76.CosmicAppletPower"
+              ]
             ]
-            [
-              "com.system76.CosmicAppletInputSources"
-              "com.system76.CosmicAppletStatusArea"
-              "com.system76.CosmicAppletTiling"
-              "com.system76.CosmicAppletAudio"
-              "com.system76.CosmicAppletNetwork"
-              "com.system76.CosmicAppletBattery"
-              "com.system76.CosmicAppletNotifications"
-              "com.system76.CosmicAppletBluetooth"
-              "com.system76.CosmicAppletPower"
-            ]
-          ]);
+          );
           size = mkRON "enum" "XS";
           spacing = 2;
         }

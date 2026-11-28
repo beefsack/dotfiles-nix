@@ -1,11 +1,12 @@
-{ config, lib, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
-let
-  cfg = config.beefsack.displayManager.gnome;
-in {
-  options.beefsack.displayManager.gnome.enable = lib.mkEnableOption "GNOME";
-
-  config = lib.mkIf cfg.enable {
+{
+  config = lib.mkIf (config.beefsack.desktop == "gnome") {
     services.desktopManager.gnome.enable = true;
     services.displayManager.gdm.enable = true;
     environment.systemPackages = [

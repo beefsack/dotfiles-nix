@@ -6,9 +6,12 @@
     ../common
   ];
 
-  networking.hostName = "beefsack-usb";
+  hardware.cpu = {
+    amd.updateMicrocode = true;
+    intel.updateMicrocode = true;
+  };
 
-  systemd.services.systemd-journald.serviceConfig = {
+  services.journald.settings.Journal = {
     Storage = "volatile";
     RuntimeMaxUse = "30M";
   };

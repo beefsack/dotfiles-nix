@@ -3,7 +3,10 @@
 {
   hardware.sane = {
     enable = true;
-    extraBackends = with pkgs; [ brscan4 brscan5 ];
+    extraBackends = with pkgs; [
+      brscan4
+      brscan5
+    ];
   };
 
   services.printing = {

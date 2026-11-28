@@ -6,7 +6,8 @@ My NixOS configuration, including home-manager, for multiple hosts.
 
 - Flake-based
 - Secure Boot via [lanzaboote](https://github.com/nix-community/lanzaboote)
-- [COSMIC](https://github.com/pop-os/cosmic-epoch) desktop
+- KDE Plasma 6 desktop (default) with COSMIC and GNOME boot specialisations
+- Automatic weekly garbage collection
 
 ## Usage
 
@@ -23,12 +24,6 @@ Update inputs:
 
 ```sh
 nix flake update
-```
-
-Collect garbage regularly:
-
-```sh
-nix-collect-garbage -d && sudo nix-collect-garbage -d
 ```
 
 ## Maintenance principles

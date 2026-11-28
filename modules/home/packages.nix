@@ -1,7 +1,11 @@
-{ pkgs, osConfig, config, ... }:
+{
+  pkgs,
+  osConfig,
+  config,
+  ...
+}:
 
 {
-  # Packages that should be installed to the user profile.
   home.packages = with pkgs; [
     # archives
     p7zip
@@ -39,25 +43,13 @@
     pciutils
     usbutils
 
-    # terminal
-    kitty-themes
-
-    # fonts
-    liberation_ttf
-    nerd-fonts.sauce-code-pro
-    noto-fonts
-    noto-fonts-cjk-sans
-    noto-fonts-color-emoji
-
     # programming
     cargo-cache
     gcc
-    gh
     just
     mold
     nodejs
     python3
-    uv
 
     # printing/scanning
     system-config-printer
@@ -70,16 +62,6 @@
 
     # video
     ffmpeg
-    # Video/Audio data composition framework tools like "gst-inspect", "gst-launch" ...
-    gst_all_1.gstreamer
-    # Common plugins like "filesrc" to combine within e.g. gst-launch
-    gst_all_1.gst-plugins-base
-    # Specialized plugins separated by quality
-    gst_all_1.gst-plugins-good
-    gst_all_1.gst-plugins-bad
-    gst_all_1.gst-plugins-ugly
-    # Plugins to reuse ffmpeg to play almost every video format
-    gst_all_1.gst-libav
     vlc
 
     # video editing
@@ -94,9 +76,12 @@
     yq-go
   ];
 
+  programs.gh.enable = true;
   programs.gpg.enable = true;
   programs.jq.enable = true;
+  programs.rclone.enable = true;
   programs.ripgrep.enable = true;
+  programs.uv.enable = true;
   programs.btop = {
     enable = true;
     settings = {
@@ -105,9 +90,11 @@
     };
     package = if osConfig.beefsack.nvidia.enable then pkgs.btop-cuda else pkgs.btop;
   };
-  programs.neovim.enable = true;
-  programs.neovim.withRuby = false;
-  programs.neovim.withPython3 = false;
+  programs.neovim = {
+    enable = true;
+    withRuby = false;
+    withPython3 = false;
+  };
   programs.chromium.enable = true;
   programs.firefox = {
     enable = true;
