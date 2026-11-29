@@ -32,7 +32,12 @@
     NIXOS_OZONE_WL = "1";
   };
 
-  networking.networkmanager.enable = true;
+  networking.networkmanager = {
+    enable = true;
+    plugins = with pkgs; [
+      networkmanager-openvpn
+    ];
+  };
 
   time.timeZone = "Australia/Sydney";
 
