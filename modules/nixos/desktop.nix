@@ -5,7 +5,7 @@
     sddm = {
       enable = true;
       wayland.enable = true;
-      theme = "Dracula";
+      theme = "breeze";
     };
     defaultSession = "plasma";
   };
@@ -44,6 +44,11 @@
   environment.systemPackages = with pkgs; [
     gnomeExtensions.appindicator
     gnome-tweaks
+    (writeTextDir "share/sddm/themes/breeze/theme.conf.user" ''
+      [General]
+      type=image
+      background=${../../home/.config/wallpaper/nixos.png}
+    '')
   ];
 
   # Resolve conflict between plasma6 (ksshaskpass) and gnome/seahorse
