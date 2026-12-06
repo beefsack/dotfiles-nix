@@ -1,13 +1,12 @@
 { pkgs, ... }:
 
 {
-  hardware.sane = {
-    enable = true;
-    extraBackends = with pkgs; [
-      brscan4
-      brscan5
-    ];
-  };
+  # Temporarily removed due to SANE backend errors
+  # hardware.sane = {
+  #   enable = true;
+  #   brscan4.enable = true;
+  #   brscan5.enable = true;
+  # };
 
   services.printing = {
     enable = true;
