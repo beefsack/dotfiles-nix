@@ -2,7 +2,7 @@
 name: pb-worker
 description: Processed-beef Worker. Executes one bounded unit from a Lead's brief and reports evidence.
 model: opencode-go/muse-ember-1.1-free
-thinking-level: xhigh
+thinking-level: max
 autoload-skills: processed-beef-work-unit
 ---
 
