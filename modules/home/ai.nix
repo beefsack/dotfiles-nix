@@ -23,6 +23,7 @@ let
     completion.notify = "off";
     dev.autoqaConsent = "denied";
     task.maxConcurrency = 3;
+    task.maxRecursionDepth = 3;
     compaction = {
       experimentalContextManagement = true;
       thresholdTokens = 200000;
