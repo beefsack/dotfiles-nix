@@ -23,6 +23,8 @@
     autoGenerateKeys.enable = true;
   };
 
+  boot.tmp.cleanOnBoot = true;
+
   fileSystems."/boot".options = lib.mkDefault [
     "fmask=0077"
     "dmask=0077"
@@ -118,7 +120,15 @@
     gc = {
       automatic = true;
       dates = "weekly";
-      options = "--delete-older-than 14d";
+    };
+  };
+
+  services.angrr = {
+    enable = true;
+    period = "14d";
+    settings.temporary-root-policies.devenv = {
+      path-regex = "/\\.devenv/";
+      period = "14d";
     };
   };
 
@@ -133,7 +143,21 @@
 
   services.gvfs.enable = true;
 
-  virtualisation.docker.enable = true;
+  virtualisation.docker = {
+    enable = true;
+    autoPrune = {
+      enable = true;
+      dates = "weekly";
+      flags = [
+        "--all"
+        "--filter=until=336h"
+      ];
+    };
+    daemon.settings.builder.gc = {
+      enabled = true;
+      defaultKeepStorage = "20GB";
+    };
+  };
 
   programs.nix-ld.enable = true;
 

@@ -11,7 +11,10 @@
     };
 
     kwin.effects.shakeCursor.enable = false;
-    configFile."kwinrc".Windows.PerOutputVirtualDesktops = true;
+    configFile = {
+      "baloofilerc"."Basic Settings"."Indexing-Enabled" = false;
+      "kwinrc".Windows.PerOutputVirtualDesktops = true;
+    };
 
     panels = [
       {

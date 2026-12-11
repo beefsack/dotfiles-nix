@@ -16,6 +16,7 @@ in
       name = "Dracula";
       package = pkgs.dracula-theme;
     };
+    gtk2.force = true;
     gtk4.theme = {
       name = "Dracula";
       package = pkgs.dracula-theme;

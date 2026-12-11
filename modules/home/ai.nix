@@ -45,7 +45,6 @@ in
     source = ../../home/.omp/agent/agents;
     recursive = true;
   };
-  home.file.".omp/agent/models.yml".source = ../../home/.omp/agent/models.yml;
 
   # omp expects a writable config.yml rather than a read-only store symlink
   home.activation.ompConfig = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
