@@ -23,6 +23,7 @@
     gawk
     gnused
     gnutar
+    pushover-cli
     pv
     tree
     which

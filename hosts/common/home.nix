@@ -18,6 +18,7 @@
     RUST_MIN_STACK = "134217728";
     CARGO_BUILD_BUILD_DIR = "${config.xdg.cacheHome}/cargo/build";
     OPENCODE_ENABLE_EXA = "1";
+    PUSHOVER_TITLE = osConfig.networking.hostName;
   };
 
   xdg.configFile."wallpaper/nixos.png".source = ../../home/.config/wallpaper/nixos.png;

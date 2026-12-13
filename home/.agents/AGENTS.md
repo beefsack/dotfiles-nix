@@ -32,3 +32,7 @@
 
 ## Shell Tooling
 - Prefer combining specialised command-line tools (`jq` for JSON, `yq` for YAML, `qsv` for CSV) over scripting languages (Python, Ruby, etc.), falling back to a scripting language only when the transformation exceeds what those tools can do.
+
+## Notifications
+- Run `pushover "<short status>"` when the user asks to be notified, or when you finish or block waiting for user input on a long-running task.
+- Keep messages brief and generic; never include secrets, code snippets, or full file paths.

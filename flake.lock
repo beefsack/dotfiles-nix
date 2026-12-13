@@ -373,6 +373,26 @@
         "type": "github"
       }
     },
+    "pushover-cli": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797159506,
+        "narHash": "sha256-A7mKEdofleN6+P+GEfH4L7IVxnxXog1eS3V20jqWJqE=",
+        "owner": "beefsack",
+        "repo": "pushover-cli",
+        "rev": "2608e2b3cc045f56fb6f6eca5eb5319d7395b31a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "beefsack",
+        "repo": "pushover-cli",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "cosmic-manager": "cosmic-manager",
@@ -381,7 +401,8 @@
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
         "omp": "omp",
-        "plasma-manager": "plasma-manager"
+        "plasma-manager": "plasma-manager",
+        "pushover-cli": "pushover-cli"
       }
     },
     "rust-overlay": {

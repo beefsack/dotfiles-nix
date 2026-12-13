@@ -30,6 +30,10 @@
       url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    pushover-cli = {
+      url = "github:beefsack/pushover-cli";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -40,6 +44,7 @@
       plasma-manager,
       cosmic-manager,
       omp,
+      pushover-cli,
       ...
     }:
     let
@@ -47,7 +52,10 @@
         lanzaboote.nixosModules.lanzaboote
         home-manager.nixosModules.home-manager
         {
-          nixpkgs.overlays = [ omp.overlays.default ];
+          nixpkgs.overlays = [
+            omp.overlays.default
+            pushover-cli.overlays.default
+          ];
           home-manager.useGlobalPkgs = true;
           home-manager.useUserPackages = true;
           home-manager.users.beefsack = import ./hosts/common/home.nix;
