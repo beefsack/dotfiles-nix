@@ -38,7 +38,7 @@ Use external AI coding CLIs to offload bounded, straightforward read, search, ed
 - Always pass `--agent build` (host default is `orchestrator`, which triggers the `processed-beef` multi-agent chain).
 - Always pass `--archived` for scripted/one-off runs so they stay out of interactive session lists.
 - Omit `--session` on fresh tasks (reusing an existing ID inherits all prior context). Pass `--session <id>` only to continue a session created earlier for the same task.
-- Useful optional flags: `--model <provider/model#variant>` (for example `opencode-go/muse-ember-1.1-free#max`), `--worktree[=<name>]`, `--auto`, `--title <string>`.
+- Useful optional flags: `--model <provider/model#variant>` (for example `opencode-go/muse-ember-1.1#max`), `--worktree[=<name>]`, `--auto`, `--title <string>`.
 
 ```sh
 log_dir="/tmp/cli-delegate"
@@ -49,7 +49,7 @@ npx -y @opencode/cli@latest run \
   --archived \
   --format json \
   --agent build \
-  --model "opencode-go/muse-ember-1.1-free#max" \
+  --model "opencode-go/muse-ember-1.1#max" \
   "<prompt>" > "$log" 2>"${log%.jsonl}.stderr.log"
 rc=$?
 
@@ -67,7 +67,7 @@ jq -s '{
 
 - Use `--mode json` for structured NDJSON events (`message_end`, `turn_end`, `agent_end`).
 - Use `--no-session` for ephemeral one-off tasks, or `--session-dir <dir>` with `-r <session-file>` for isolated multi-turn resumption without cluttering interactive session history.
-- Specify model and effort with `--model <provider/model>:<effort>` (for example `opencode-go/muse-ember-1.1-free:max`), or `--thinking <level>`.
+- Specify model and effort with `--model <provider/model>:<effort>` (for example `opencode-go/muse-ember-1.1:max`), or `--thinking <level>`.
 - Useful optional flags: `--no-extensions`, `--no-skills`, `--no-lsp`, `--tools <list>` to tighten scope and startup overhead on simple tasks.
 
 ```sh
@@ -77,7 +77,7 @@ log="$log_dir/$(date -u +%Y%m%dT%H%M%SZ)-omp-<slug>.jsonl"
 
 omp --no-session \
   --mode json \
-  --model "opencode-go/muse-ember-1.1-free:max" \
+  --model "opencode-go/muse-ember-1.1:max" \
   "<prompt>" > "$log" 2>"${log%.jsonl}.stderr.log"
 rc=$?
 
