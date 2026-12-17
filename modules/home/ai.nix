@@ -6,7 +6,9 @@
 }:
 
 let
-  agentsMd = ../../home/.agents/AGENTS.md;
+  rulesMd = ../../home/.omp/agent/RULES.md;
+  interactiveAgentsMd = ../../home/.omp/agent/AGENTS.md;
+  combinedAgentsMd = "${builtins.readFile rulesMd}\n${builtins.readFile interactiveAgentsMd}";
   jsonFormat = pkgs.formats.json { };
   yamlFormat = pkgs.formats.yaml { };
 
@@ -15,7 +17,10 @@ let
     skills.customDirectories = [ "${config.home.homeDirectory}/.agents/skills" ];
     theme.dark = "dark-dracula";
     symbolPreset = "unicode";
-    composer.shape = "rail";
+    composer = {
+      shape = "rail";
+      predictions = false;
+    };
     statusLine.compactThinkingLevel = false;
     spelling.autocomplete = "off";
     setupVersion = 3;
@@ -31,9 +36,7 @@ let
   };
 in
 {
-  home.file."AGENTS.md".source = agentsMd;
-  # omp reads user context from ~/.agents/AGENTS.md, not ~/AGENTS.md
-  home.file.".agents/AGENTS.md".source = agentsMd;
+  home.file.".agents/AGENTS.md".text = combinedAgentsMd;
   home.file.".agents/skills" = {
     source = ../../home/.agents/skills;
     recursive = true;
@@ -43,6 +46,9 @@ in
       { path = "${config.home.homeDirectory}/.agents/skills"; }
     ];
   };
+  # omp drops AGENTS.md for subagents; native AGENTS.md shadows ~/.agents/AGENTS.md for main sessions
+  home.file.".omp/agent/RULES.md".source = rulesMd;
+  home.file.".omp/agent/AGENTS.md".source = interactiveAgentsMd;
   home.file.".omp/agent/agents" = {
     source = ../../home/.omp/agent/agents;
     recursive = true;
@@ -62,27 +68,27 @@ in
 
   programs.antigravity-cli = {
     enable = true;
-    context.GEMINI = agentsMd;
+    context.GEMINI = combinedAgentsMd;
   };
 
   programs.claude-code = {
     enable = true;
-    rules."AGENTS.md" = agentsMd;
+    context = combinedAgentsMd;
   };
 
   programs.codex = {
     enable = true;
-    context = agentsMd;
+    context = combinedAgentsMd;
   };
 
   programs.crush = {
     enable = true;
-    settings.options.context_paths = [ "~/AGENTS.md" ];
+    settings.options.context_paths = [ "~/.agents/AGENTS.md" ];
   };
 
   programs.opencode = {
     enable = true;
-    context = agentsMd;
+    context = combinedAgentsMd;
     cli = {
       theme.name = "dracula";
       keybinds = {
