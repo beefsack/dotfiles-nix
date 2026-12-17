@@ -32,6 +32,8 @@ let
 in
 {
   home.file."AGENTS.md".source = agentsMd;
+  # omp reads user context from ~/.agents/AGENTS.md, not ~/AGENTS.md
+  home.file.".agents/AGENTS.md".source = agentsMd;
   home.file.".agents/skills" = {
     source = ../../home/.agents/skills;
     recursive = true;
