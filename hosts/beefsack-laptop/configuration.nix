@@ -8,6 +8,7 @@
     ../../modules/nixos/thinkpad-x12-fn-swap.nix
   ];
 
+  beefsack.binaryCache.enable = true;
   beefsack.gaming.enable = true;
 
   services.power-profiles-daemon.enable = true;

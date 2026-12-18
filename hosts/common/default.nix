@@ -7,6 +7,7 @@
 
 {
   imports = [
+    ../../modules/nixos/binary-cache.nix
     ../../modules/nixos/desktop.nix
     ../../modules/nixos/gaming.nix
     ../../modules/nixos/nvidia.nix

@@ -6,6 +6,7 @@
     ../common
   ];
 
+  beefsack.binaryCache.enable = true;
   beefsack.gaming.enable = true;
   beefsack.nvidia.enable = true;
   beefsack.rgb.turnOffOnBoot = true;
