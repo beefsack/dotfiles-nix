@@ -17,11 +17,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
-    # Temporary override for muse-ember fix; remove once omp >= 19.4.11 is in nixpkgs nixos-unstable
-    omp = {
-      url = "github:can1357/oh-my-pi";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
     lanzaboote = {
       url = "github:nix-community/lanzaboote/v1.2.0";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -43,7 +38,6 @@
       lanzaboote,
       plasma-manager,
       cosmic-manager,
-      omp,
       pushover-cli,
       ...
     }:
@@ -53,7 +47,6 @@
         home-manager.nixosModules.home-manager
         {
           nixpkgs.overlays = [
-            omp.overlays.default
             pushover-cli.overlays.default
           ];
           home-manager.useGlobalPkgs = true;
