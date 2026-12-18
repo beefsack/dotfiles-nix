@@ -103,4 +103,5 @@
     configPath = "${config.xdg.configHome}/mozilla/firefox";
   };
   programs.obs-studio.enable = true;
+  services.syncthing.enable = true;
 }
