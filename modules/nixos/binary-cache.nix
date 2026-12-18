@@ -41,8 +41,9 @@ in
     ];
 
     nix.settings = {
-      connect-timeout = 5;
-      extra-substituters = map (name: "http://${name}.local:5000") peerNames;
+      connect-timeout = 3;
+      # retry-attempts=1: fail over immediately instead of retrying a dead LAN peer
+      extra-substituters = map (name: "http://${name}.local:5000?retry-attempts=1") peerNames;
       extra-trusted-public-keys = lib.attrValues peers;
     };
   };
