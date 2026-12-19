@@ -1,6 +1,6 @@
 ---
 name: cli-delegate
-description: Delegate bounded read, edit, or verification tasks to external AI coding CLIs (such as OpenCode or Oh My Pi) with structured output capture, log naming, and session handling.
+description: Delegate bounded read, edit, or verification tasks to external AI coding CLIs (such as OpenCode, Oh My Pi, or Antigravity) with structured output capture, log naming, and session handling.
 ---
 
 # CLI Delegate
@@ -90,4 +90,24 @@ jq -s '
     text: (last.content // [] | map(select(.type == "text") | .text) | join("\n"))
   }
 ' "$log"
+```
+
+## Tool Example: Antigravity (`agy`)
+
+- Use `-p "<prompt>"` for a single non-interactive turn. It runs in the current directory as its workspace (`--add-dir` adds more) and can use that workspace's skills when the prompt names them.
+- Pass `--dangerously-skip-permissions` (auto-approves tool permission requests) for unattended runs that use tools; `--sandbox` adds terminal restrictions.
+- Choose the model with `--model <id>` and `--effort <none|low|medium|high|xhigh|max>`. `agy models` lists ids.
+- Check quota with `agy usage` before sending substantial work; limits are per model family, weekly and five-hourly, and show the reset time.
+- Default `--output-format text` prints only the final response, so the log is the result and needs no `jq` extraction. `json` and `stream-json` exist for structured capture.
+- Repository-wide audits with tool use take several minutes; give the shell a generous timeout (for example 3600 s) or use `--print-timeout`.
+
+```sh
+log_dir="/tmp/cli-delegate"
+mkdir -p "$log_dir"
+log="$log_dir/$(date -u +%Y%m%dT%H%M%SZ)-agy-<slug>.log"
+
+agy --dangerously-skip-permissions \
+  --model "<model>" --effort high \
+  -p "<prompt>" > "$log" 2>"${log%.log}.stderr.log"
+rc=$?
 ```
