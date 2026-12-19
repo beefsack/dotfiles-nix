@@ -42,6 +42,8 @@ in
 
     nix.settings = {
       connect-timeout = 3;
+      # Expire cached cache-info quickly so a peer that is now off fails once at nix-cache-info instead of timing out per path
+      narinfo-cache-meta-ttl = 60;
       # retry-attempts=1: fail over immediately instead of retrying a dead LAN peer
       extra-substituters = map (name: "http://${name}.local:5000?retry-attempts=1") peerNames;
       extra-trusted-public-keys = lib.attrValues peers;
