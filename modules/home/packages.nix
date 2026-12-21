@@ -25,6 +25,9 @@
     gnutar
     pushover-cli
     pv
+    (writeShellScriptBin "say" ''
+      exec ${python3.withPackages (ps: [ ps.wyoming ])}/bin/python3 ${./wyoming-say.py} "$@"
+    '')
     tree
     which
     wl-clipboard

@@ -13,6 +13,7 @@
     ../../modules/nixos/nvidia.nix
     ../../modules/nixos/printing.nix
     ../../modules/nixos/rgb.nix
+    ../../modules/nixos/tts.nix
   ];
 
   boot.loader.systemd-boot.enable = lib.mkForce false;
