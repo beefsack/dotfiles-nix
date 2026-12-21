@@ -6,18 +6,10 @@
 }:
 
 {
-  home.packages = [
-    pkgs.gnomeExtensions.forge
-  ];
-
-  xdg.configFile."forge/stylesheet/forge/stylesheet.css".source =
-    ../../../home/.config/forge/stylesheet/forge/stylesheet.css;
-
   dconf.settings = {
     "org/gnome/shell" = {
       enabled-extensions = [
         pkgs.gnomeExtensions.appindicator.extensionUuid
-        pkgs.gnomeExtensions.forge.extensionUuid
       ];
     };
 
@@ -76,13 +68,6 @@
       picture-uri = "file://${config.xdg.configHome}/wallpaper/nixos.png";
     };
 
-    "org/gnome/shell/extensions/forge" = {
-      dnd-center-layout = "stacked";
-      focus-border-toggle = true;
-      move-pointer-focus-enabled = false;
-      window-gap-size = lib.hm.gvariant.mkUint32 3;
-    };
-
     "org/gnome/desktop/wm/keybindings" = {
       switch-to-workspace-1 = [ "<Super>1" ];
       switch-to-workspace-2 = [ "<Super>2" ];
@@ -104,40 +89,6 @@
       move-to-workspace-8 = [ "<Shift><Super>8" ];
       move-to-workspace-9 = [ "<Shift><Super>9" ];
       move-to-workspace-last = [ "<Shift><Super>0" ];
-    };
-
-    "org/gnome/shell/extensions/forge/keybindings" = {
-      con-split-horizontal = [ "<Super>z" ];
-      con-split-layout-toggle = [ "<Super>g" ];
-      con-split-vertical = [ "<Super>v" ];
-      con-stacked-layout-toggle = [ "<Shift><Super>s" ];
-      con-tabbed-layout-toggle = [ "<Shift><Super>t" ];
-      con-tabbed-showtab-decoration-toggle = [ "<Control><Alt>y" ];
-      focus-border-toggle = [ "<Super>x" ];
-      prefs-tiling-toggle = [ ];
-      window-focus-down = [ "<Super>Down" ];
-      window-focus-left = [ "<Super>Left" ];
-      window-focus-right = [ "<Super>Right" ];
-      window-focus-up = [ "<Super>Up" ];
-      window-gap-size-decrease = [ "<Control><Super>minus" ];
-      window-gap-size-increase = [ "<Control><Super>plus" ];
-      window-move-down = [ "<Shift><Super>Down" ];
-      window-move-left = [ "<Shift><Super>Left" ];
-      window-move-right = [ "<Shift><Super>Right" ];
-      window-move-up = [ "<Shift><Super>Up" ];
-      window-snap-center = [ "<Control><Alt>c" ];
-      window-snap-one-third-left = [ "<Control><Alt>d" ];
-      window-snap-one-third-right = [ "<Control><Alt>g" ];
-      window-snap-two-third-left = [ "<Control><Alt>e" ];
-      window-snap-two-third-right = [ "<Control><Alt>t" ];
-      window-swap-down = [ "<Control><Super>j" ];
-      window-swap-last-active = [ "<Super>Return" ];
-      window-swap-left = [ "<Control><Super>h" ];
-      window-swap-right = [ "<Control><Super>l" ];
-      window-swap-up = [ "<Control><Super>k" ];
-      window-toggle-always-float = [ "<Shift><Super>c" ];
-      window-toggle-float = [ "<Super>c" ];
-      workspace-active-tile-toggle = [ "<Shift><Super>w" ];
     };
   };
 }
