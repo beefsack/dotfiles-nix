@@ -24,7 +24,7 @@ let
     statusLine.compactThinkingLevel = false;
     spelling.autocomplete = "off";
     setupVersion = 3;
-    modelRoles.default = "claude-bridge/claude-opus-5-5:high";
+    modelRoles.default = "claude-bridge/claude-opus-5-6:low";
     completion.notify = "off";
     dev.autoqaConsent = "denied";
     task.maxConcurrency = 3;
