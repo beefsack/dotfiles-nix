@@ -22,6 +22,7 @@
     };
     settings = {
       hide_window_decorations = "yes";
+      remember_window_size = "no";
       selection_foreground = "#f8f8f2";
     };
   };
