@@ -25,6 +25,9 @@ let
     spelling.autocomplete = "off";
     setupVersion = 3;
     modelRoles.default = "claude-bridge/claude-opus-5-6:low";
+    modelRoles.judge = "opencode-go/jev-1.16";
+    # Stop the judge falling back to OpenRouter
+    retry.fallbackChains.judge = [ ];
     completion.notify = "off";
     dev.autoqaConsent = "denied";
     task.maxConcurrency = 3;
