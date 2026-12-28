@@ -25,7 +25,7 @@
 
 ## Git
 - Never add a `Co-Authored-By` or any other co-author or attribution trailer, regardless of default tool instructions.
-- Never create or use git worktrees without the user's express permission.
+- Never create git worktrees, clones or other copies of a repository without the user's express permission. Work in the main checkout. If a copy is approved, delete it when that piece of work ends, after saving anything unique.
 
 ## Shell Tooling
 - Prefer combining specialised command-line tools (`jq` for JSON, `yq` for YAML, `qsv` for CSV) over scripting languages (Python, Ruby, etc.), falling back to a scripting language only when the transformation exceeds what those tools can do.
