@@ -23,7 +23,11 @@ in
     };
   };
 
-  programs.cosmic-ext-ctl.enable = true;
+  programs.cosmic-ext-ctl = {
+    enable = true;
+    # TODO: Remove once the cosmic-ext-ctl package supports Rust 1.100 and later.
+    package = pkgs.cosmic-ext-ctl.overrideAttrs { doCheck = false; };
+  };
 
   wayland.desktopManager.cosmic = {
     enable = true;
