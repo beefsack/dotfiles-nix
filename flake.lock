@@ -158,6 +158,23 @@
         "type": "github"
       }
     },
+    "nixpkgs-rustdesk-drm": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798276059,
+        "narHash": "sha256-5O+kbW+yY2P6c5uuCV3tFN7btWLdecP6QRgczfDmsXk=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "68385355d55c07977e81400c9d237bd949313cdf",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "68385355d55c07977e81400c9d237bd949313cdf",
+        "type": "github"
+      }
+    },
     "plasma-manager": {
       "inputs": {
         "home-manager": [
@@ -230,6 +247,7 @@
         "lanzaboote": "lanzaboote",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs",
+        "nixpkgs-rustdesk-drm": "nixpkgs-rustdesk-drm",
         "plasma-manager": "plasma-manager",
         "pushover-cli": "pushover-cli"
       }

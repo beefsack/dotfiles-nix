@@ -29,6 +29,11 @@
       url = "github:beefsack/pushover-cli";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # TODO: Remove once https://github.com/NixOS/nixpkgs/pull/561724 reaches nixpkgs
+    nixpkgs-rustdesk-drm = {
+      url = "github:NixOS/nixpkgs/68385355d55c07977e81400c9d237bd949313cdf";
+      flake = false;
+    };
   };
 
   outputs =

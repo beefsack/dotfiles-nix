@@ -5,6 +5,7 @@
     ./hardware-configuration.nix
     ../common
     inputs.nixos-hardware.nixosModules.lenovo-thinkpad
+    ../../modules/nixos/rustdesk.nix
     ../../modules/nixos/thinkpad-x12-fn-swap.nix
   ];
 

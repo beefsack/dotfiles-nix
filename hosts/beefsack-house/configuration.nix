@@ -4,6 +4,7 @@
   imports = [
     ./hardware-configuration.nix
     ../common
+    ../../modules/nixos/rustdesk.nix
   ];
 
   beefsack.binaryCache.enable = true;
